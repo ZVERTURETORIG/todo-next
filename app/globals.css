@@ -158,6 +158,12 @@ button {
   gap: 18px;
 }
 
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
 .filter-button {
   position: relative;
   border: 0;
@@ -313,6 +319,7 @@ button {
   .list-toolbar {
     margin-right: 16px;
     margin-left: 16px;
+    flex-wrap: wrap;
   }
 
   .filter-list {
@@ -323,7 +330,15 @@ button {
     font-size: 12px;
   }
 
+  .toolbar-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-left: auto;
+  }
+
   .task-list {
     padding: 16px;
   }
 }
+
