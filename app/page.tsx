@@ -95,6 +95,12 @@ export default function Home() {
     setTasks((currentTasks) => currentTasks.filter((task) => !task.done));
   };
 
+  const resetMarks = () => {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) => ({ ...task, done: false })),
+    );
+  };
+
   const beginEditing = (task: Task) => {
     setEditingId(task.id);
     setEditText(task.text);
@@ -185,9 +191,14 @@ export default function Home() {
             ))}
           </div>
           {tasks.some((task) => task.done) && (
-            <button className="filter-button" type="button" onClick={clearCompleted}>
-              Убрать готовые
-            </button>
+            <div className="toolbar-actions">
+              <button className="filter-button" type="button" onClick={resetMarks}>
+                Сбросить отметки
+              </button>
+              <button className="filter-button" type="button" onClick={clearCompleted}>
+                Убрать готовые
+              </button>
+            </div>
           )}
         </div>
 
@@ -251,3 +262,4 @@ export default function Home() {
     </main>
   );
 }
+
